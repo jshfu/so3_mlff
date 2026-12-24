@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.28.0,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "so3-mlff"
+readme = "README.md"
+description = "JAX implementations of SO3krates and SO3Former for training, prediction and molecular dynamics"
+license-files = ["LICENSE", "licenses/SO3LR-MIT"]
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "ase>=3.28.0,<4",
+    "numpy>=2.3.4,<3",
+    "scipy>=1.17.1,<2",
+    "h5py>=3.16.0,<4",
+    "jax>=0.9.2,<0.10",
+    "jaxlib>=0.9.2,<0.10",
+    "flax>=0.12.5,<0.13",
+    "optax>=0.2.6,<0.3",
+    "orbax-checkpoint>=0.11.30,<0.12",
+    "e3x>=1.0.2,<2",
+    "jax-md @ git+https://github.com/kabylda/jax-md.git@c7c4f58db4f11a53bfe38bac50bead87ddb5d303",
+    "jraph @ git+https://github.com/google-deepmind/jraph.git@51f5990104f7374492f8f3ea1cbc47feb411c69c",
+    "ase-db-backends>=0.11.0,<0.12",
+    "lmdb>=1.7.3,<2",
+    "jax-pme @ git+https://github.com/fbruenig/jax-pme@de9a3a9dfeb1f5b635a54a8f277c1ec3ecd2bf6d",
+    "matscipy>=1.2.0,<2",
+    "tqdm>=4.67.3,<5",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "jax[cuda12]>=0.9.2,<0.10",
+    "cuequivariance>=0.10.0,<0.11",
+    "cuequivariance-jax>=0.10.0,<0.11",
+    "cuequivariance-ops-jax-cu13>=0.10.0,<0.11",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["so3_mlff"]
